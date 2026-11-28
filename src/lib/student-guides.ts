@@ -273,67 +273,84 @@ export const GUIDES: Guide[] = [
     lastReviewed: "2026-11-28",
   },
 
-    {
+      {
     slug: "canvas-insite",
     title: "Canvas & InSite",
     icon: "pen",
-    summary: "Log in, find your courses, check your student email, and get tech help.",
+    summary: "Log in to InSite, know the important tiles, and find Canvas.",
     intro:
       "InSite is your student portal (registration, email, grades, payments). Canvas is where your classes live (assignments, grades, announcements). Both use the same login.",
     sections: [
       {
         title: "Log in to InSite",
+        titleKo: "InSite 로그인하기",
         steps: [
           {
             text: "Go to 4cd.edu/insite and click Login here. On your phone, you can use the InSite app instead.",
+            ko: "4cd.edu/insite에 들어가 Login here를 눌러요. 휴대폰에서는 InSite 앱을 써도 돼요.",
             image: shot("insite-login.png", "InSite web page with the Login here button circled", 1990, 1624),
           },
           {
             text: "Choose Student.",
+            ko: "Student를 선택해요.",
             image: shot("insite-profile-student.png", "Profile picker with Student highlighted", 1144, 652),
           },
-          "Sign in with your InSite username and password. Forgot them? Use Lookup Username or Forgot Password on the login page.",
+          {
+            text: "Sign in with your InSite username and password. Forgot them? Use Lookup Username or Forgot Password on the login page.",
+            ko: "InSite 아이디와 비밀번호로 로그인해요. 잊어버렸다면 로그인 화면의 Lookup Username이나 Forgot Password를 눌러요.",
+          },
         ],
       },
       {
-        title: "What's on the InSite home screen",
+        title: "Important InSite tiles",
+        titleKo: "꼭 알아야 할 InSite 타일",
         bullets: [
-          "Each tile opens a tool: Email, Canvas, Education Plan (plan and register), Grades-Transcripts, Payment, Academic Calendar, and more.",
-          "Use it to register, see your schedule (My Schedule), pay fees, check grades, and read your student email.",
+          {
+            text: "Education Plan: plan your courses and register (Register & Drop).",
+            ko: "Education Plan: 과목 계획을 짜고 수강신청(Register & Drop)을 해요.",
+          },
+          {
+            text: "Registration: see your registration date and time.",
+            ko: "Registration: 내 수강신청 날짜와 시간을 확인해요.",
+          },
+          {
+            text: "Email: your official student email. Waitlist permissions and college notices arrive here, so check it often.",
+            ko: "Email: 학교 공식 이메일이에요. 웨이트리스트 허가와 학교 공지가 여기로 오니까 자주 확인하세요.",
+          },
+          {
+            text: "Canvas: opens your online classes.",
+            ko: "Canvas: 온라인 수업 페이지로 들어가요.",
+          },
+          {
+            text: "Grades-Transcripts: check your grades and order transcripts.",
+            ko: "Grades-Transcripts: 성적을 확인하고 성적표를 신청해요.",
+          },
+          {
+            text: "Payment: pay your fees.",
+            ko: "Payment: 등록금과 수수료를 내요.",
+          },
         ],
       },
       {
-        title: "Your InSite student email",
-        bullets: [
-          "The college sends official messages to your InSite email, including waitlist permissions.",
-          "Open it from the Email tile in InSite. Check it often, or set up forwarding to an email you read every day.",
-        ],
-      },
-      {
-        title: "Canvas: your online classroom",
+        title: "Find Canvas",
+        titleKo: "Canvas 찾기",
         steps: [
           {
             text: "Log in to InSite and click the Canvas tile. (Or go to dvc.instructure.com and sign in with your InSite username and password.)",
+            ko: "InSite에 로그인하고 Canvas 타일을 눌러요. (또는 dvc.instructure.com에 InSite 아이디와 비밀번호로 로그인해요.)",
             image: shot("insite-home-canvas.png", "InSite home screen with the Canvas tile highlighted", 1486, 1586),
           },
-          "Download the Canvas Student app to get notifications on your phone.",
-          "Your courses appear in Canvas automatically after you register in InSite. Drops are removed automatically too.",
+          {
+            text: "Your courses appear in Canvas automatically after you register in InSite.",
+            ko: "InSite에서 수강신청하면 Canvas에 수업이 자동으로 생겨요.",
+          },
+          {
+            text: "Don't see a course? Your instructor may not have published it yet. Email your instructor, or help@4cd.edu if it's still missing after class starts.",
+            ko: "수업이 안 보이면 교수님이 아직 공개하지 않은 거예요. 교수님께 이메일하고, 개강 후에도 없으면 help@4cd.edu로 연락하세요.",
+          },
         ],
-      },
-      {
-        title: "Don't see your course in Canvas?",
-        bullets: [
-          "Your instructor may not have published the course yet. Email your instructor.",
-          "Still missing after the course starts? Email help@4cd.edu.",
-        ],
-      },
-      {
-        title: "Tips for doing well in Canvas",
-        bullets: [
-          "Turn on notifications so you never miss an announcement or due date.",
-          "Check your Canvas Inbox regularly for messages from instructors and classmates.",
-          "New to Canvas? Self-enroll in DVC's free Canvas Expert Badge course for a quick tour.",
-        ],
+        note: "Download the Canvas Student app and turn on notifications so you never miss an announcement or due date.",
+        noteKo: "Canvas Student 앱을 깔고 알림을 켜 두면 공지와 마감일을 놓치지 않아요.",
       },
     ],
     contact: {
