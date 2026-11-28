@@ -18,14 +18,21 @@ export type GuideLink = { label: string; href: string };
 /** A screenshot stored in public/guides/. width/height = the file's real pixel size. */
 export type GuideImage = { src: string; alt: string; width: number; height: number };
 
-/** A step is plain text, or text + a screenshot shown under it. */
-export type GuideStep = string | { text: string; image: GuideImage };
+/**
+ * A step is plain text, or an object with:
+ *   text  = English (always shown)
+ *   ko    = Korean, shown right under the English (optional)
+ *   image = screenshot shown under the text (optional)
+ */
+export type GuideStep = string | { text: string; ko?: string; image?: GuideImage };
 
 export type GuideSection = {
   title: string;
+  titleKo?: string; // Korean title shown next to the English one
   steps?: GuideStep[]; // numbered, do-in-order instructions
-  bullets?: string[]; // unordered tips or rules
+  bullets?: GuideStep[]; // unordered tips or rules (same format as steps)
   note?: string; // highlighted reminder
+  noteKo?: string; // Korean version of the note
 };
 
 export type Guide = {
@@ -49,122 +56,206 @@ const shot = (file: string, alt: string, width: number, height: number): GuideIm
 });
 
 export const GUIDES: Guide[] = [
+    
       {
     slug: "registration",
     title: "Course Registration",
     icon: "book",
-    summary: "Find your registration date, sign up for classes, use the waitlist, and add or drop.",
+    summary: "Build your education plan, register for classes, join a waitlist, and add or drop.",
     intro:
-      "Everything about signing up for classes at DVC happens in InSite, the district's student portal. Here is the whole process, start to finish.",
+      "Everything about signing up for classes at DVC happens in InSite, the district's student portal. Tip: build your Education Plan before your registration time opens, so you can register in minutes when it does.",
     sections: [
       {
         title: "Before you register",
+        titleKo: "등록 전에",
         steps: [
-          "Get your InSite login. You receive it after your DVC application is accepted.",
-          "Check when you can register. The Important Dates list on the InSite login page shows when each student group starts, and the Registration tile inside InSite shows your own date and time.",
-          "New to DVC? Take COUNS 095NC/096 with a counselor to build your first education plan.",
+          {
+            text: "Get your InSite login. You receive it after your DVC application is accepted.",
+            ko: "InSite 로그인 정보를 받아요. DVC 지원서가 승인되면 받을 수 있어요.",
+          },
+          {
+            text: "Check when you can register. The Important Dates list on the InSite login page shows when each student group starts, and the Registration tile inside InSite shows your own date and time.",
+            ko: "내 등록 날짜를 확인해요. InSite 로그인 화면의 Important Dates에 그룹별 시작일이 있고, 로그인 후 Registration 타일에서 내 날짜와 시간을 볼 수 있어요.",
+          },
+          {
+            text: "New to DVC? Take COUNS 095NC/096 with a counselor to build your first education plan.",
+            ko: "DVC가 처음이라면 COUNS 095NC/096을 듣고 카운슬러와 첫 Education Plan을 만들어요.",
+          },
         ],
       },
       {
-        title: "Step 1 — Plan your classes (Education Plan)",
+        title: "Step 1 — Make your Education Plan (so you can register fast)",
+        titleKo: "1단계 — Education Plan 만들기 (빠른 수강신청을 위해)",
         steps: [
           {
             text: "Log in to InSite and open the Education Plan tile.",
+            ko: "InSite에 로그인하고 Education Plan 타일을 눌러요.",
             image: shot("insite-home-education-plan.png", "InSite home screen with the Education Plan tile highlighted", 1530, 1592),
           },
           {
             text: "Choose Education Plan (Create, View and Modify your Education Plan).",
+            ko: "Education Plan(계획 만들기·보기·수정)을 선택해요.",
             image: shot("edplan-menu-education-plan.png", "Education Plan menu with the Education Plan option highlighted", 1500, 1078),
           },
           {
             text: "Type a course into the Course search box at the top right, for example MATH-192.",
+            ko: "오른쪽 위 Course 검색창에 과목을 입력해요. 예: MATH-192",
             image: shot("edplan-course-search.png", "Plan & Schedule page with the course search box highlighted", 1842, 1562),
           },
           {
             text: "Read the Requisites (this is where prerequisites are listed), then click Add Course to Plan.",
+            ko: "Requisites(선수과목)를 확인하고 Add Course to Plan을 눌러요.",
             image: shot("edplan-add-course.png", "Course search result for MATH-192 with the Add Course to Plan button", 1370, 806),
           },
           {
             text: "Pick the term you want to take it (1), then click Add Course to Plan (2). Repeat for each course.",
+            ko: "들을 학기를 고르고(1) Add Course to Plan을 눌러요(2). 과목마다 반복해요.",
             image: shot("edplan-select-term.png", "Course Details pop-up with the term menu and Add Course to Plan button", 1188, 1052),
           },
         ],
+        note: "Do this before your registration date. When registration opens, your planned courses are ready to register in one place.",
+        noteKo: "등록일 전에 미리 해두세요. 등록이 열리면 계획한 과목들을 한 곳에서 바로 신청할 수 있어요.",
       },
       {
-        title: "Step 2 — Register (Register & Drop)",
+        title: "Step 2 — Register for your classes",
+        titleKo: "2단계 — 수강신청하기",
         steps: [
           {
             text: "Go back to the Education Plan tile and choose Register & Drop.",
+            ko: "Education Plan 타일로 돌아가 Register & Drop을 선택해요.",
             image: shot("edplan-menu-register-drop.png", "Education Plan menu with Register & Drop highlighted", 1502, 1064),
           },
           {
-            text: "On the Schedule tab: (1) choose the right term, (2) open View other sections to pick the section (day, time, instructor) you want, (3) click Register — or Waitlist if the class is full.",
-            image: shot("register-section-waitlist.png", "Schedule tab showing a planned section with a conflict warning and a Waitlist button", 702, 1580),
+            text: "Open the Schedule tab and choose the right term with the arrows.",
+            ko: "Schedule 탭을 열고 화살표로 학기를 맞춰요.",
           },
-          "Check your schedule to confirm every class says Registered (or Waitlisted).",
+          {
+            text: "For each planned course, open View other sections and pick the section (day, time, instructor) you want.",
+            ko: "과목마다 View other sections를 눌러 원하는 분반(요일, 시간, 교수)을 골라요.",
+          },
+          {
+            text: "Click Register, then check that each class now says Registered.",
+            ko: "Register를 누르고, 각 수업이 Registered로 바뀌었는지 확인해요.",
+          },
         ],
         note: "A red \"Conflicting section\" warning means two classes overlap in time. Pick a different section before you register.",
+        noteKo: "빨간색 \"Conflicting section\"은 두 수업 시간이 겹친다는 뜻이에요. 다른 분반을 골라 주세요.",
       },
       {
         title: "Shortcut — let the Schedule Builder find times for you",
+        titleKo: "지름길 — Schedule Builder로 시간표 자동으로 짜기",
         steps: [
           {
             text: "Open the Schedule Builder and choose your term. (A future term may say \"Planning only\" until registration opens.)",
+            ko: "Schedule Builder를 열고 학기를 골라요. (등록 전인 학기는 \"Planning only\"로 보일 수 있어요.)",
             image: shot("builder-select-term.png", "Schedule Builder welcome page with the term list", 1410, 1334),
           },
           {
             text: "Add courses with Select Course, or click My Education Plan to bring in the courses you planned in Step 1.",
+            ko: "Select Course로 과목을 추가하거나, My Education Plan을 눌러 1단계에서 계획한 과목을 불러와요.",
             image: shot("builder-select-courses.png", "Select Courses screen with the course search box and Import from My Education Plan", 1882, 924),
           },
           {
             text: "When all your courses are listed, click Generate Schedules.",
+            ko: "과목이 다 들어가면 Generate Schedules를 눌러요.",
             image: shot("builder-generate.png", "Two courses listed with the Generate Schedules button highlighted", 1966, 1146),
           },
           {
             text: "Use the arrows to compare the schedule options on the calendar. When you like one, click Continue.",
+            ko: "화살표로 시간표 후보를 비교하고, 마음에 들면 Continue를 눌러요.",
             image: shot("builder-result.png", "A generated schedule result shown on a weekly calendar with the Continue button", 1962, 1416),
           },
           {
             text: "Review the Draft Schedule (each class shows Enroll), then click Continue to finish.",
+            ko: "Draft Schedule(각 수업에 Enroll 표시)을 확인하고 Continue를 눌러 마무리해요.",
             image: shot("builder-draft.png", "Draft Schedule table with the Continue button highlighted", 1960, 1480),
           },
         ],
         note: "Online registration is open 24 hours a day. You can register until midnight the day before a class begins.",
+        noteKo: "온라인 등록은 24시간 가능해요. 수업 시작 전날 자정까지 등록할 수 있어요.",
       },
       {
         title: "Prerequisites",
+        titleKo: "선수과목",
         bullets: [
-          "Many courses require another course first (a prerequisite). Check the course description in the class schedule or catalog before you plan.",
-          "Took the prerequisite at another college? Admissions & Records can approve it as equivalent.",
-          "If it can't be approved, you can ask for a prerequisite challenge form by emailing admissions@dvc.edu. Faculty and the department chair review it.",
-          "Plan ahead with dvctransfer.com: it shows DVC courses with their prerequisites so you can order your semesters.",
+          {
+            text: "Many courses require another course first (a prerequisite). Check the Requisites before you plan.",
+            ko: "많은 과목은 먼저 들어야 하는 과목(선수과목)이 있어요. 계획 전에 Requisites를 확인하세요.",
+          },
+          {
+            text: "Took the prerequisite at another college? Admissions & Records can approve it as equivalent.",
+            ko: "다른 학교에서 선수과목을 들었다면 Admissions & Records에서 동등 과목으로 인정받을 수 있어요.",
+          },
+          {
+            text: "If it can't be approved, you can ask for a prerequisite challenge form by emailing admissions@dvc.edu. Faculty and the department chair review it.",
+            ko: "인정이 안 되면 admissions@dvc.edu로 이메일을 보내 prerequisite challenge 양식을 요청할 수 있어요. 교수와 학과장이 검토해요.",
+          },
+          {
+            text: "Plan ahead with dvctransfer.com: it shows DVC courses with their prerequisites so you can order your semesters.",
+            ko: "dvctransfer.com에서 과목별 선수과목을 보고 학기 순서를 미리 계획할 수 있어요.",
+          },
         ],
-      },
-      {
-        title: "Class is full? Use the waitlist",
-        steps: [
-          "If a class is full, join its waitlist in InSite (if waitlist space is open).",
-          "Track it under Manage My Waitlist.",
-          "When the instructor gives you permission, you get an InSite notification and an email to your InSite email account.",
-          "Register for the class from InSite after you receive permission.",
-        ],
-        note: "Permission notices go only to your InSite student email. Check it often, or forward it to an email you read.",
       },
       {
         title: "Adding a class after it starts (late add)",
+        titleKo: "수업 시작 후 추가하기 (Late add)",
         bullets: [
-          "Ask the instructor for permission to add.",
-          "Once authorized, you'll get an InSite notice and email. You can add starting on the first day of class, not before.",
-          "Late adds are only possible during the add period (usually the first week, or the add period for late-start classes).",
+          {
+            text: "Ask the instructor for permission to add.",
+            ko: "교수님께 추가 허가를 요청해요.",
+          },
+          {
+            text: "Once authorized, you'll get an InSite notice and email. You can add starting on the first day of class, not before.",
+            ko: "허가되면 InSite 알림과 이메일이 와요. 추가는 수업 첫날부터 가능해요.",
+          },
+          {
+            text: "Late adds are only possible during the add period (usually the first week, or the add period for late-start classes).",
+            ko: "Late add는 추가 기간(보통 첫 주, 늦게 시작하는 수업은 해당 기간)에만 가능해요.",
+          },
         ],
       },
       {
         title: "Dropping a class",
+        titleKo: "수업 드랍하기",
         bullets: [
-          "Drop online in InSite under Register and Drop, or in person at Admissions & Records with a completed Schedule Request form and photo ID. Fax requests are not accepted.",
-          "Check the academic calendar for the last day to drop without a \"W\" on your transcript.",
-          "F-1 international students: talk to the International Students Office before dropping below 12 units.",
+          {
+            text: "Drop online in InSite under Register & Drop, or in person at Admissions & Records with a completed Schedule Request form and photo ID. Fax requests are not accepted.",
+            ko: "InSite의 Register & Drop에서 온라인으로 드랍하거나, Schedule Request 양식과 사진 신분증을 들고 Admissions & Records에 직접 가요. 팩스는 안 받아요.",
+          },
+          {
+            text: "Check the academic calendar for the last day to drop without a \"W\" on your transcript.",
+            ko: "성적표에 \"W\" 없이 드랍할 수 있는 마감일을 학사 일정에서 확인하세요.",
+          },
+          {
+            text: "F-1 international students: talk to the International Students Office before dropping below 12 units.",
+            ko: "F-1 유학생은 12학점 아래로 드랍하기 전에 International Students Office와 꼭 상담하세요.",
+          },
         ],
+      },
+      {
+        title: "Class is full? Join the waitlist",
+        titleKo: "수업이 꽉 찼나요? 웨이트리스트 걸기",
+        steps: [
+          {
+            text: "In Register & Drop, open the Schedule tab: (1) choose the right term, (2) open View other sections to pick the section you want, (3) click Waitlist.",
+            ko: "Register & Drop → Schedule 탭에서 (1) 학기를 맞추고 (2) View other sections로 원하는 분반을 고른 뒤 (3) Waitlist를 눌러요.",
+            image: shot("register-section-waitlist.png", "Schedule tab with a full section showing the Waitlist button, numbered steps 1 to 3", 702, 1580),
+          },
+          {
+            text: "Track your spot under Manage My Waitlist.",
+            ko: "Manage My Waitlist에서 내 대기 순서를 확인해요.",
+          },
+          {
+            text: "When the instructor gives you permission, you get an InSite notification and an email to your InSite email account.",
+            ko: "교수님이 허가하면 InSite 알림과 InSite 이메일로 연락이 와요.",
+          },
+          {
+            text: "Register for the class from InSite after you receive permission.",
+            ko: "허가를 받은 뒤 InSite에서 직접 등록해요.",
+          },
+        ],
+        note: "Permission notices go only to your InSite student email. Check it often, or forward it to an email you read.",
+        noteKo: "허가 알림은 InSite 학생 이메일로만 와요. 자주 확인하거나, 평소 쓰는 이메일로 포워딩해 두세요.",
       },
     ],
     contact: {
@@ -181,6 +272,7 @@ export const GUIDES: Guide[] = [
     ],
     lastReviewed: "2026-11-28",
   },
+
     {
     slug: "canvas-insite",
     title: "Canvas & InSite",

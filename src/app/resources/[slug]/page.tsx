@@ -51,6 +51,11 @@ export default async function GuidePage({ params }: Props) {
             {guide.sections.map((section) => (
               <section key={section.title}>
                 <h2 className="text-xl font-semibold">{section.title}</h2>
+                {section.titleKo && (
+                  <p lang="ko" className="mt-1 text-sm font-medium text-muted">
+                    {section.titleKo}
+                  </p>
+                )}
 
                 {section.steps && (
                   <ol className="mt-4 space-y-3">
@@ -66,16 +71,25 @@ export default async function GuidePage({ params }: Props) {
                 )}
 
                 {section.bullets && (
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-primary">
+                  <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed marker:text-primary">
                     {section.bullets.map((b, i) => (
-                      <li key={i}>{b}</li>
+                      <li key={i}>
+                        <StepContent step={b} />
+                      </li>
                     ))}
                   </ul>
                 )}
 
                 {section.note && (
                   <div className="mt-4">
-                    <InfoBanner>{section.note}</InfoBanner>
+                    <InfoBanner>
+                      {section.note}
+                      {section.noteKo && (
+                        <span lang="ko" className="mt-1 block">
+                          {section.noteKo}
+                        </span>
+                      )}
+                    </InfoBanner>
                   </div>
                 )}
               </section>
@@ -123,26 +137,33 @@ export default async function GuidePage({ params }: Props) {
   );
 }
 
-/** Text of one step, plus its screenshot if it has one. */
+/** One step or bullet: English, Korean right under it, then the screenshot (if any). */
 function StepContent({ step }: { step: GuideStep }) {
   if (typeof step === "string") {
     return <span className="pt-0.5 text-sm leading-relaxed">{step}</span>;
   }
-  const { text, image } = step;
+  const { text, ko, image } = step;
   return (
     <div className="min-w-0 flex-1 pt-0.5">
       <p className="text-sm leading-relaxed">{text}</p>
-      {/* Click to open the full-size screenshot (useful on phones) */}
-      <a href={image.src} target="_blank" rel="noopener noreferrer" className="mt-3 block">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          sizes="(min-width: 768px) 640px, 100vw"
-          className="h-auto max-h-[480px] w-auto max-w-full rounded-xl border border-border shadow-sm"
-        />
-      </a>
+      {ko && (
+        <p lang="ko" className="mt-1 text-sm leading-relaxed text-muted">
+          {ko}
+        </p>
+      )}
+      {image && (
+        /* Click to open the full-size screenshot (useful on phones) */
+        <a href={image.src} target="_blank" rel="noopener noreferrer" className="mt-3 block">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="(min-width: 768px) 640px, 100vw"
+            className="h-auto max-h-[480px] w-auto max-w-full rounded-xl border border-border shadow-sm"
+          />
+        </a>
+      )}
     </div>
   );
 }

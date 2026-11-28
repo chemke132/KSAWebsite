@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
-import { Section, Card, InfoBanner } from "@/components/ui";
-import Icon from "@/components/Icon";
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
+import { Section, InfoBanner } from "@/components/ui";
+import Icon from "@/components/Icon";
+import { GUIDES } from "@/lib/student-guides";
 
 export const metadata: Metadata = { title: "Student Resources" };
+
+const ACADEMIC_CALENDAR = "https://www.dvc.edu/academics/academic-calendar";
+
+const cardClass =
+  "group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_12px_40px_-12px_rgba(16,24,40,0.25)]";
 
 export default function ResourcesPage() {
   return (
@@ -12,39 +18,51 @@ export default function ResourcesPage() {
       <PageHeader
         icon="book"
         title="Student Resources"
-        description="Practical guides for school life — the academic planner, Canvas and InSite, and transfer planning."
+        description="Practical guides for life at Diablo Valley College — registering for classes, Canvas and InSite, F-1 status, and planning your transfer."
       />
 
-      <Section title="Academic Planner">
+      <Section title="Guides">
         <div className="grid gap-5 md:grid-cols-2">
-          <Card title="How to use the planner">
-            Keep your class schedule, assignment deadlines, and exam dates in one
-            place.
-          </Card>
-          <Card title="Academic Calendar">
-            Check key dates — start and end of term, breaks, and holidays.
-          </Card>
-        </div>
-      </Section>
+          {/* One card per guide in src/lib/student-guides.ts */}
+          {GUIDES.map((g) => (
+            <Link key={g.slug} href={`/resources/${g.slug}`} className={cardClass}>
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-soft text-primary">
+                <Icon name={g.icon} className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-base font-semibold">{g.title}</h3>
+              <p className="mt-1 flex-1 text-sm text-muted">{g.summary}</p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                Read the guide
+                <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          ))}
 
-      <Section title="Platform Guides">
-        <div className="grid gap-5 md:grid-cols-2">
-          <Card title="Using Canvas">
-            Submitting assignments, checking grades, and setting up notifications.
-          </Card>
-          <Card title="Using InSite">
-            Course registration, transcripts, and managing your student profile.
-          </Card>
+          {/* Dates change every term, so we link to DVC's official calendar instead of copying it */}
+          <a href={ACADEMIC_CALENDAR} target="_blank" rel="noopener noreferrer" className={cardClass}>
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent-soft text-accent">
+              <Icon name="compass" className="h-5 w-5" />
+            </span>
+            <h3 className="mt-4 text-base font-semibold">Academic Calendar</h3>
+            <p className="mt-1 flex-1 text-sm text-muted">
+              Start and end of term, registration dates, drop deadlines, and holidays — on DVC&apos;s official site.
+            </p>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+              Open calendar ↗
+            </span>
+          </a>
         </div>
       </Section>
 
       <Section title="Transfer">
+        {/* Main: KSA's own planner */}
         <div className="rounded-2xl border border-primary/30 bg-primary-soft p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
-            <h3 className="text-lg font-semibold">DVC Transfer</h3>
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">Built by KSA</p>
+            <h3 className="mt-1 text-lg font-semibold">DVC Transfer</h3>
             <p className="mt-1 text-sm text-muted">
-              Planning to transfer to a 4-year university? Deadlines, requirements,
-              and step-by-step guides — all in one place.
+              Browse the courses you can actually take at DVC, see their prerequisites, and plan
+              your semesters toward transfer — all in one place.
             </p>
           </div>
           <a
@@ -57,19 +75,38 @@ export default function ResourcesPage() {
             <Icon name="arrow" className="h-5 w-5" />
           </a>
         </div>
+
+        {/* Secondary: the official statewide database */}
+        <div className="mt-4 rounded-2xl border border-border bg-surface p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <p className="text-sm text-muted">
+            <span className="font-semibold text-foreground">Also check ASSIST.org</span> — California&apos;s
+            official database of which community college courses count at each UC and CSU. Use it to
+            double-check your plan.
+          </p>
+          <a
+            href="https://assist.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block shrink-0 text-sm font-semibold text-primary underline sm:mt-0"
+          >
+            Open ASSIST ↗
+          </a>
+        </div>
       </Section>
 
       <Section>
         <InfoBanner>
-          Looking for clinics, school insurance, or emergency info? It now has its
-          own page: <Link href="/health" className="font-semibold text-primary underline">Health &amp; Medical Resources</Link>.
+          Looking for clinics, school insurance, or emergency info? It now has its own page:{" "}
+          <Link href="/health" className="font-semibold text-primary underline">
+            Health &amp; Medical Resources
+          </Link>
+          .
         </InfoBanner>
       </Section>
 
       <Section>
         <InfoBanner>
-          Can&apos;t find what you&apos;re looking for? Let the KSA board know and
-          we&apos;ll add it.
+          Can&apos;t find what you&apos;re looking for? Let the KSA board know and we&apos;ll add it.
         </InfoBanner>
       </Section>
     </>
