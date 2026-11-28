@@ -22,7 +22,7 @@ export const categories: NavItem[] = [
   {
     href: "/resources",
     label: "Student Resources",
-    desc: "Planner, Canvas & InSite guides, plus health and insurance tips.",
+    desc: "Planner, Canvas & InSite guides, and transfer planning.",
     icon: "book",
     tone: "primary",
   },
@@ -39,6 +39,13 @@ export const categories: NavItem[] = [
     desc: "Individual and group student projects, posted in journal form.",
     icon: "rocket",
     tone: "primary",
+  },
+  {
+    href: "/health",
+    label: "Health & Medical",
+    desc: "Student-researched local clinics, school insurance tips, and emergency info.",
+    icon: "pulse",
+    tone: "accent",
   },
   {
     href: "/mentorship",
