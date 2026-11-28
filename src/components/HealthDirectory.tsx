@@ -144,16 +144,45 @@ function ProviderCard({ provider: p }: { provider: Provider }) {
     <article className="h-full rounded-2xl border border-border bg-surface p-6">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-base font-semibold">{p.name}</h3>
+        {p.providerType && (
+          <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary">
+            {p.providerType}
+          </span>
+        )}
       </div>
       <p className="mt-1 text-sm text-muted">{p.specialties.join(", ")}</p>
 
-      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium">
-        <span aria-hidden className={`h-2 w-2 rounded-full ${ins.dot}`} />
-        {ins.label}
-      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium">
+          <span aria-hidden className={`h-2 w-2 rounded-full ${ins.dot}`} />
+          {ins.label}
+        </p>
+        {p.availability && (
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium">
+            {/* green = accepting new patients, red = not accepting */}
+            <span
+              aria-hidden
+              className={`h-2 w-2 rounded-full ${
+                p.availability.toLowerCase().startsWith("not") ? "bg-accent" : "bg-green"
+              }`}
+            />
+            {p.availability}
+          </p>
+        )}
+      </div>
 
       <dl className="mt-5 space-y-3 text-sm [&_a]:text-primary [&_a]:underline">
-        <Row label="Location">{p.address}</Row>
+        <Row label="Location">
+          {p.address}
+          {p.mapUrl && (
+            <>
+              {" · "}
+              <a href={p.mapUrl} target="_blank" rel="noopener noreferrer">
+                Open in Maps
+              </a>
+            </>
+          )}
+        </Row>
 
         <Row label="Contact">
           <ul className="space-y-0.5">

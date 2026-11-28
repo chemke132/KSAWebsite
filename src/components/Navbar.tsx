@@ -39,6 +39,15 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+          {/* For organizations: filled navy button so it stands apart from the plain-text menu */}
+          <li className="ml-2">
+            <Link
+              href="/opportunities/post"
+              className="whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
+            >
+              Partner with KSA
+            </Link>
+          </li>
         </ul>
 
         {/* Mobile toggle */}
@@ -79,6 +88,15 @@ export default function Navbar() {
                 </Link>
               </li>
             ))}
+            <li className="mt-2 border-t border-border pt-3">
+              <Link
+                href="/opportunities/post"
+                onClick={() => setOpen(false)}
+                className="block rounded-lg bg-accent px-3 py-3 text-center text-sm font-semibold text-white"
+              >
+                Partner with KSA
+              </Link>
+            </li>
           </ul>
         </div>
       )}
