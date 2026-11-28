@@ -9,9 +9,11 @@
 /** Notion "Category" options. Each becomes a filter chip on /opportunities. */
 export const OPPORTUNITY_CATEGORIES = [
   "Volunteer",
+  "Community Service",
   "Internship",
   "Research",
   "Campus & Student Orgs",
+  "Student Organization(club)",
 ] as const;
 export type OpportunityCategory = (typeof OPPORTUNITY_CATEGORIES)[number];
 
