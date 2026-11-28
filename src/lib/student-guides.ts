@@ -351,7 +351,8 @@ export const GUIDES: Guide[] = [
     ],
     lastReviewed: "2026-11-28",
   },
-    {
+  
+  {
     slug: "international",
     title: "International Students (F-1)",
     icon: "users",
@@ -361,37 +362,84 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         title: "When you first arrive",
+        titleKo: "처음 도착했을 때",
         steps: [
-          "Enter the U.S. no earlier than 30 days before the program start date on your I-20.",
-          "Report your arrival: submit the ISO Reporting Your Arrival form with copies of your I-94 and F-1 visa. (Your F-1 visa is in your passport — it is not your I-20.)",
-          "Attend the mandatory in-person F-1 Check-in Day before classes begin. Details are in your acceptance emails.",
-          "Add your local U.S. address in InSite under Settings so your I-20 can be registered.",
+          {
+            text: "Enter the U.S. no earlier than 30 days before the program start date on your I-20.",
+            ko: "I-20에 적힌 프로그램 시작일 30일 전부터 미국에 입국할 수 있어요. 그보다 일찍은 안 돼요.",
+          },
+          {
+            text: "Report your arrival: submit the ISO Reporting Your Arrival form with copies of your I-94 and F-1 visa. (Your F-1 visa is in your passport — it is not your I-20.)",
+            ko: "도착 신고: ISO Reporting Your Arrival 양식에 I-94와 F-1 비자 사본을 첨부해 제출해요. (F-1 비자는 여권에 붙어 있는 거예요. I-20이 아니에요.)",
+          },
+          {
+            text: "Attend the mandatory in-person F-1 Check-in Day before classes begin. Details are in your acceptance emails.",
+            ko: "개강 전에 필수 대면 행사인 F-1 Check-in Day에 꼭 참석해요. 자세한 내용은 합격 이메일에 있어요.",
+          },
+          {
+            text: "Add your local U.S. address in InSite under Settings so your I-20 can be registered.",
+            ko: "I-20 등록을 위해 InSite의 Settings에 미국 현지 주소를 입력해요.",
+          },
         ],
       },
       {
         title: "Keep your F-1 status every semester",
+        titleKo: "매 학기 F-1 신분 유지하기",
         bullets: [
-          "Take at least 12 units each term, and at least 9 of those must be in-person or partially online (hybrid).",
-          "Talk to an ISO advisor BEFORE dropping below 12 units, for any reason. An unapproved drop can put you out of status right away.",
-          "Moved? Update your address in InSite within 10 days and submit the ISO Change of Address form. P.O. boxes are not accepted.",
-          "Do not work off campus without authorization. Check with an ISO advisor first.",
-          "Keep your passport valid the whole time you are in the U.S.",
+          {
+            text: "Take at least 12 units each term, and at least 9 of those must be in-person or partially online (hybrid).",
+            ko: "매 학기 최소 12학점을 들어야 하고, 그중 9학점 이상은 대면 또는 하이브리드 수업이어야 해요.",
+          },
+          {
+            text: "Talk to an ISO advisor BEFORE dropping below 12 units, for any reason. An unapproved drop can put you out of status right away.",
+            ko: "어떤 이유든 12학점 아래로 드랍하기 전에 반드시 ISO 어드바이저와 먼저 상담하세요. 승인 없이 드랍하면 바로 신분을 잃을 수 있어요.",
+          },
+          {
+            text: "Moved? Update your address in InSite within 10 days and submit the ISO Change of Address form. P.O. boxes are not accepted.",
+            ko: "이사했다면 10일 안에 InSite 주소를 바꾸고 ISO Change of Address 양식을 제출해요. 사서함(P.O. box)은 안 돼요.",
+          },
+          {
+            text: "Do not work off campus without authorization. Check with an ISO advisor first.",
+            ko: "허가 없이 학교 밖에서 일하면 안 돼요. 먼저 ISO 어드바이저에게 확인하세요.",
+          },
+          {
+            text: "Keep your passport valid the whole time you are in the U.S.",
+            ko: "미국에 있는 동안 여권 유효기간이 끊기지 않게 관리하세요.",
+          },
         ],
       },
       {
         title: "Traveling outside the U.S.",
+        titleKo: "미국 밖으로 여행할 때",
         bullets: [
-          "To re-enter, you need: a valid passport, a valid F-1 visa, your I-20 with a travel signature dated within the last year, and proof of enrollment (class schedule or transcript).",
-          "Request a travel signature with the ISO I-20 Request Form. Allow 3–5 business days.",
+          {
+            text: "To re-enter, you need: a valid passport, a valid F-1 visa, your I-20 with a travel signature dated within the last year, and proof of enrollment (class schedule or transcript).",
+            ko: "재입국하려면 유효한 여권, 유효한 F-1 비자, 1년 이내 travel signature가 있는 I-20, 재학 증명(시간표나 성적표)이 필요해요.",
+          },
+          {
+            text: "Request a travel signature with the ISO I-20 Request Form. Allow 3–5 business days.",
+            ko: "Travel signature는 ISO I-20 Request Form으로 신청해요. 영업일 기준 3–5일 걸려요.",
+          },
         ],
         note: "Plan travel signatures early — don't wait until the week you fly.",
+        noteKo: "Travel signature는 미리 받아 두세요. 출국하는 주까지 기다리지 마세요.",
       },
       {
         title: "Transferring to another school",
+        titleKo: "다른 학교로 편입할 때",
         bullets: [
-          "Submit the SEVIS I-20 Transfer Request form with a PDF of your acceptance letter.",
-          "Your new program must start within 5 months of your last DVC term (or your OPT end date).",
-          "Leaving DVC for good, or leaving the U.S. with no plan to return? Tell an ISO advisor.",
+          {
+            text: "Submit the SEVIS I-20 Transfer Request form with a PDF of your acceptance letter.",
+            ko: "SEVIS I-20 Transfer Request 양식에 합격 통지서 PDF를 첨부해 제출해요.",
+          },
+          {
+            text: "Your new program must start within 5 months of your last DVC term (or your OPT end date).",
+            ko: "새 학교 프로그램은 DVC 마지막 학기(또는 OPT 종료일)로부터 5개월 안에 시작해야 해요.",
+          },
+          {
+            text: "Leaving DVC for good, or leaving the U.S. with no plan to return? Tell an ISO advisor.",
+            ko: "DVC를 완전히 떠나거나, 돌아올 계획 없이 미국을 떠난다면 ISO 어드바이저에게 꼭 알려주세요.",
+          },
         ],
       },
     ],
