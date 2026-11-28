@@ -25,6 +25,7 @@ export type Provider = {
   id: string;
   name: string; // 병원/클리닉 이름
   providerType?: string; // 병원 종류 (Notion "Provider Type")
+  doctorName?: string; // 의사 이름 (Notion "Doctor Name")
   availability?: string; // 신규 환자 접수 여부 등 (Notion "Availability")
   mapUrl?: string; // Notion 주소(Place)의 좌표로 만든 지도 링크
   specialties: Specialty[]; // 진료과 (여러 개 가능)

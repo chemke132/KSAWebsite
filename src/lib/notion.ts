@@ -67,6 +67,7 @@ export async function getShowcasePosts(): Promise<ShowcasePost[]> {
 const PROP = {
   name: "Facility Name",
   providerType: "Provider Type",
+  doctorName: "Doctor Name",
   specialties: "Specialties",
   address: "Address",
   phone: "Contact",
@@ -219,6 +220,7 @@ function mapRowToProvider(page: { id: string; properties: NotionProps }) {
     id: page.id,
     name,
     providerType: readText(props[PROP.providerType]),
+    doctorName: readText(props[PROP.doctorName]),
     availability: readText(props[PROP.availability]),
     mapUrl: readMapUrl(props[PROP.address]),
     specialties,

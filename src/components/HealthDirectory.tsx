@@ -35,7 +35,8 @@ export default function HealthDirectory({
       if (
         q &&
         !p.name.toLowerCase().includes(q) &&
-        !p.address.toLowerCase().includes(q)
+        !p.address.toLowerCase().includes(q) &&
+        !(p.doctorName ?? "").toLowerCase().includes(q)
       )
         return false;
       return true;
@@ -150,6 +151,7 @@ function ProviderCard({ provider: p }: { provider: Provider }) {
           </span>
         )}
       </div>
+      {p.doctorName && <p className="mt-1 text-sm font-medium">{p.doctorName}</p>}
       <p className="mt-1 text-sm text-muted">{p.specialties.join(", ")}</p>
 
       <div className="mt-4 flex flex-wrap gap-2">
