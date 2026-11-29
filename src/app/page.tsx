@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { categories, site } from "@/lib/site";
 import CategoryCard from "@/components/CategoryCard";
@@ -8,9 +9,19 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-brand text-white">
+        {/* Background photo (decorative, so alt is empty) */}
+        <Image
+          src="/hero/ksa-group-v2.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_70%] contrast-125 saturate-150"
+        />
+        {/* Navy fade: darker at the top (headline), lighter at the bottom (people) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_-10%,var(--color-brand),var(--color-brand-strong))]"
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-brand/80 via-brand/55 to-brand/35"
         />
         <div
           aria-hidden

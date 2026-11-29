@@ -65,23 +65,31 @@ export async function getShowcasePosts(): Promise<ShowcasePost[]> {
  * different names, change ONLY the right-hand side here.
  */
 const PROP = {
-  name: "Name",
+  name: "Facility Name",
+  providerType: "Provider Type",
+  doctorName: "Doctor Name",
   specialties: "Specialties",
   address: "Address",
-  phone: "Phone",
+  phone: "Contact",
   email: "Email",
   contactUrl: "Contact URL",
   howToBook: "How to book",
-  insurance: "School insurance",
+  insurance: "School Insurance",
   insuranceNote: "Insurance note",
   insuranceAppSteps: "Insurance app steps",
   languages: "Languages",
   website: "Website",
-  lastVerified: "Last verified",
+  lastVerified: "Last Verified",
+  availability: "Availability",
+  published: "Published",
   status: "Status",
 } as const;
 
-/** Only rows whose Status is "Published" are shown on the site. */
+/**
+ * Only published rows are shown on the site:
+ *   - a "Published" checkbox that is checked, or
+ *   - (older setup) a "Status" whose value is "Published".
+ */
 const PUBLISHED_VALUE = "published";
 
 const NOTION_VERSION = "2025-09-03";
@@ -160,7 +168,9 @@ function readText(p: NotionProps | undefined): string | undefined {
                 ? p.select?.name
                 : p.type === "status"
                   ? p.status?.name
-                  : undefined;
+                  : p.type === "place"
+                    ? (p.place?.address ?? p.place?.name)
+                    : undefined;
   return out ? String(out).trim() || undefined : undefined;
 }
 
@@ -173,6 +183,19 @@ function readMulti(p: NotionProps | undefined): string[] {
 
 function readDate(p: NotionProps | undefined): string | undefined {
   return p?.type === "date" ? (p.date?.start ?? undefined) : undefined;
+}
+
+/** Google Maps link from a Notion Place property (it stores lat/lon). */
+function readMapUrl(p: NotionProps | undefined): string | undefined {
+  const place = p?.type === "place" ? p.place : null;
+  if (typeof place?.lat !== "number" || typeof place?.lon !== "number") return undefined;
+  return `https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lon}`;
+}
+
+function isPublished(props: NotionProps): boolean {
+  const box = props[PROP.published];
+  if (box?.type === "checkbox") return Boolean(box.checkbox);
+  return (readText(props[PROP.status]) ?? "").toLowerCase() === PUBLISHED_VALUE;
 }
 
 function readInsurance(p: NotionProps | undefined): InsuranceStatus {
@@ -196,6 +219,10 @@ function mapRowToProvider(page: { id: string; properties: NotionProps }) {
   const provider: Provider = {
     id: page.id,
     name,
+    providerType: readText(props[PROP.providerType]),
+    doctorName: readText(props[PROP.doctorName]),
+    availability: readText(props[PROP.availability]),
+    mapUrl: readMapUrl(props[PROP.address]),
     specialties,
     address: address ?? "Address not listed",
     phone: readText(props[PROP.phone]),
@@ -233,11 +260,7 @@ export async function getHealthcareProviders(): Promise<Provider[]> {
     const rows = await queryAllRows(token, dataSourceId);
 
     return rows
-      .filter(
-        (r) =>
-          (readText(r.properties[PROP.status]) ?? "").toLowerCase() ===
-          PUBLISHED_VALUE,
-      )
+      .filter((r) => isPublished(r.properties))
       .map(mapRowToProvider)
       .filter((p): p is Provider => p !== null)
       .sort((a, b) => a.name.localeCompare(b.name));

@@ -1,95 +1,54 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
-import { Section } from "@/components/ui";
+import { Section, InfoBanner } from "@/components/ui";
+import OpportunityBoard from "@/components/OpportunityBoard";
+import { getOpportunities } from "@/lib/opportunities";
 
-export const metadata: Metadata = {
-  title: "Explore Opportunities",
-};
+export const metadata: Metadata = { title: "Opportunities" };
 
-const categories = [
-  {
-    title: "Volunteer Opportunities",
-    icon: "🤝",
-    description:
-      "Make a difference through community service, education, healthcare, and STEM volunteer programs.",
-    href: "/volunteer",
-    available: true,
-  },
-  {
-    title: "Internships",
-    icon: "💼",
-    description:
-      "Explore professional experiences and career opportunities related to your field of study.",
-    href: "",
-    available: false,
-  },
-  {
-    title: "Research Opportunities",
-    icon: "🔬",
-    description:
-      "Discover opportunities to gain research experience and develop academic skills.",
-    href: "",
-    available: false,
-  },
-  {
-    title: "Campus & Student Organizations",
-    icon: "🎓",
-    description:
-      "Get involved in campus activities, student clubs, and leadership programs.",
-    href: "",
-    available: false,
-  },
-];
+// Re-check Notion at most every 5 minutes, so new posts appear without a redeploy
+// while visitors still get a fast, cached page (Notion allows ~3 requests/second).
+export const revalidate = 300;
 
-export default function OpportunitiesPage() {
+export default async function OpportunitiesPage() {
+  const opportunities = await getOpportunities();
+
   return (
     <>
       <PageHeader
-        icon="users"
-        title="Explore Opportunities"
-        description="Discover experiences beyond the classroom. Find volunteer programs, internships, research opportunities, and campus activities that match your interests."
+        icon="compass"
+        title="Opportunities"
+        description="Volunteer programs, internships, research, and campus activities — all in one place. Filter by type, read the details, and apply."
       />
 
       <Section title="Find Your Next Opportunity">
-        <p className="mb-6 text-muted">
-          Choose a category below to start exploring.
-        </p>
+        <OpportunityBoard opportunities={opportunities} />
+      </Section>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {categories.map((category) => (
-            <div
-              key={category.title}
-              className="rounded-2xl border border-border bg-surface p-6"
-            >
-              <div className="mb-4 text-4xl">
-                {category.icon}
-              </div>
-
-              <h3 className="mb-3 text-xl font-semibold">
-                {category.title}
-              </h3>
-
-              <p className="mb-6 text-sm text-muted">
-                {category.description}
-              </p>
-
-              {category.available ? (
-                <Link
-                  href={category.href}
-                  className="inline-block rounded-lg bg-blue-700 px-5 py-3 text-sm font-medium text-white hover:bg-blue-800"
-                >
-                  Explore →
-                </Link>
-              ) : (
-                <span className="inline-block rounded-lg bg-surface-2 px-5 py-3 text-sm text-muted">
-                  Coming Soon
-                </span>
-              )}
-            </div>
-          ))}
+      <Section>
+        <div className="rounded-2xl border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div>
+            <h2 className="text-lg font-semibold">Are you an organization?</h2>
+            <p className="mt-1 text-sm text-muted">
+              Share a volunteer, internship, or research opportunity with our
+              students. We review every post before it goes live.
+            </p>
+          </div>
+          <Link
+            href="/opportunities/post"
+            className="mt-4 inline-flex shrink-0 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover sm:mt-0"
+          >
+            Partner with KSA
+          </Link>
         </div>
+      </Section>
+
+      <Section>
+        <InfoBanner>
+          Availability, eligibility, and requirements can change. Please confirm
+          details with each organization. KSA does not guarantee placement.
+        </InfoBanner>
       </Section>
     </>
   );
